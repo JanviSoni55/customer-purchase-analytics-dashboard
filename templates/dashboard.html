@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Customer Purchase Analytics Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2,#ff7eb3);
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+font-family:'Segoe UI',sans-serif;
+color:white;
+overflow-x:hidden;
+margin:0;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:220px;
+height:100vh;
+background:rgba(0,0,0,0.25);
+backdrop-filter:blur(10px);
+padding:30px 20px;
+}
+
+.sidebar h3{
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+margin:15px 0;
+font-size:16px;
+}
+
+.sidebar a:hover{
+color:#ffd166;
+}
+
+.main{
+margin-left:240px;
+padding:40px;
+position:relative;
+z-index:2;
+}
+
+.card{
+border:none;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+color:#ffd166;
+}
+
+.graph-box{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.floating{
+position:fixed;
+font-size:28px;
+opacity:0.25;
+animation:float 20s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-10vh) rotate(360deg);
+}
+}
+
+/* TABLE FIX */
+
+.table{
+background:white !important;
+color:black !important;
+border-radius:12px;
+overflow:hidden;
+width:100% !important;
+}
+
+.table th{
+background:#2d2d44 !important;
+color:white !important;
+text-align:left !important;
+padding:12px !important;
+}
+
+.table td{
+padding:12px !important;
+text-align:left !important;
+}
+
+.dataTables_wrapper{
+background:white;
+padding:15px;
+border-radius:12px;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Emojis -->
+
+<div class="floating" style="left:10%;">🛒</div>
+<div class="floating" style="left:20%;animation-duration:25s;">📦</div>
+<div class="floating" style="left:35%;animation-duration:18s;">🛍️</div>
+<div class="floating" style="left:50%;animation-duration:22s;">💳</div>
+<div class="floating" style="left:65%;animation-duration:26s;">📊</div>
+<div class="floating" style="left:80%;animation-duration:20s;">🛒</div>
+<div class="floating" style="left:90%;animation-duration:24s;">📦</div>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h3>AI Dashboard</h3>
+
+<a href="#">Dashboard</a>
+<a href="#">Sales</a>
+<a href="#">Customers</a>
+<a href="#">Analytics</a>
+
+</div>
+
+<div class="main">
+
+<h1 class="mb-4">🛍 Customer Purchase Analytics</h1>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+<div class="card p-4 text-center">
+<h5>Total Sales</h5>
+<h2>₹ {{sales}}</h2>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card p-4 text-center">
+<h5>Total Customers</h5>
+<h2>{{customers}}</h2>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card p-4 text-center">
+<h5>Top Product</h5>
+<h2>{{product}}</h2>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6">
+<div class="card p-4 text-center">
+<h5>Predicted Sale</h5>
+<h2>₹ {{prediction}}</h2>
+</div>
+</div>
+
+</div>
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<div class="graph-box">
+
+<h4>Sales Chart</h4>
+
+<img src="/static/graph.png" width="100%">
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="graph-box">
+
+<h4>Cluster Visualization</h4>
+
+<img src="/static/cluster_graph.png" width="100%">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-5">
+
+ <div class="card p-4 mt-5">
+    <h3>🤖 AI Insights</h3>
+
+    <div style="font-size:18px; line-height:1.8;">
+
+        <p>📈 Top Selling Product:
+        <strong>{{product}}</strong></p>
+
+        <p>👥 Total Customers Analysed:
+        <strong>{{customers}}</strong></p>
+
+        <p>💰 Total Sales Generated:
+        <strong>₹ {{sales}}</strong></p>
+
+        <p>🔮 AI Predicted Next Sale:
+        <strong>₹ {{prediction}}</strong></p>
+
+        <p>🧠 Machine Learning Model Used:
+        <strong>K-Means Clustering + Linear Regression</strong></p>
+
+        <p>✅ Customers have been automatically segmented into clusters based on purchasing behaviour and sales patterns.</p>
+
+    </div>
+</div>   
+
+<h4>Customer Segmentation</h4>
+
+<div>
+
+{{table | safe}}
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+$(document).ready(function () {
+$('.table').DataTable();
+});
+
+</script>
+
+</body>
+
+</html>
